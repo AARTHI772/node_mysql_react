@@ -19,14 +19,14 @@ router.post("/loginStudent", (req, res) => {
 
                 console.log(err);
 
-                return res.status(500).json({
+                 return res.status(500).json({
                     message: "Login failed"
                 });
 
             }
 
            
-            if (result[0].length > 0) {
+             if (result[0].length > 0) {
 
                 res.status(200).json({
                     message: "Student Login Successfully",
