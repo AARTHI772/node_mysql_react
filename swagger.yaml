@@ -1,0 +1,480 @@
+openapi: 3.0.0
+
+info:
+  title: Product API
+  version: 1.0.0
+
+paths:
+
+  /addProduct:
+    post:
+      summary: Add Product
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                product_name:
+                  type: string
+
+                categories:
+                  type: string
+
+                price:
+                  type: number
+
+                update_date:
+                  type: string
+                  format: date
+
+      responses:
+        200:
+          description: Product Added Successfully
+
+
+
+  /updateProduct:
+    post:
+      summary: Update Product
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+                product_id:
+                  type: number
+
+                product_name:
+                  type: string
+
+                price:
+                  type: number
+
+                categories:
+                  type: string
+
+                update_date:
+                  type: string
+                  format: date
+
+      responses:
+        200:
+          description: Product Updated Successfully
+
+
+
+  /viewProductBasedonCategory:
+    post:
+      summary: View Products Based On Category
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                category_id:
+                  type: number
+
+      responses:
+        200:
+          description: Products Displayed Successfully
+
+
+
+  /deleteProduct:
+    post:
+      summary: Delete Product
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                product_id:
+                  type: number
+
+      responses:
+        200:
+          description: Product Deleted Successfully
+
+
+
+  /viewProduct:
+    get:
+      summary: View Product
+
+      parameters:
+        - in: query
+          name: product_id
+          required: false
+
+          schema:
+            type: integer
+
+      responses:
+        200:
+          description: Product Displayed Successfully
+
+
+  /addStudent:
+    post:
+      summary: Add Student
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                student_name:
+                  type: string
+        
+                student_age:
+                  type: number
+
+                student_group:
+                  type: string
+
+                register_number:
+                  type: string
+
+                register_date:
+                  type: string
+                  format: date    
+
+                student_email:
+                  type: string
+                  format: email
+
+                password:
+                  type: string
+                  format: password
+
+      responses:
+        200:
+          description: Student Added Successfully
+
+  /registerStudent:
+    post:
+      summary: Register Student
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                student_name:
+                  type: string
+                student_age:
+                  type: number
+                student_email:
+                  type: string
+                  format: email
+                password:
+                  type: string
+      responses:
+        200:
+          description: Student registered successfully
+
+  /viewStudent:
+    post:
+      summary: View Student
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                student_id:
+                  type: number
+        
+      responses:
+        200:
+          description: Student Displayed Successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        student_id:
+                          type: number
+                        student_name:
+                          type: string
+                        student_age:
+                          type: number
+                        student_group:
+                          type: string
+                        register_number:
+                          type: string
+                        register_date:
+                          type: string
+                          format: date
+                        student_email:
+                          type: string
+                          format: email
+                        password:
+                          type: string
+                  total_students:
+                    type: number
+                    description: Total number of students matching query
+
+          
+  /updateStudent:
+    post:
+      summary: Update Student
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                student_id:
+                  type: number
+
+                student_name:
+                  type: string
+        
+                student_age:
+                  type: number
+
+                student_group:
+                  type: string
+
+                register_number:
+                  type: string
+
+                register_date:
+                  type: string
+                  format: date    
+
+                student_email:
+                  type: string
+                  format: email
+
+                password:
+                  type: string
+                  format: password
+
+      responses:
+        200:
+          description: Student Added Successfully
+
+  /deleteStudent:
+    post:
+      summary: Delete Student
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                student_id:
+                  type: number
+
+      responses:
+        200:
+          description: Student Added Successfully
+
+  /viewSingleStudent:
+    post:
+      summary: View Single Student
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                student_id:
+                  type: number
+
+      responses:
+        200:
+          description: Student Added Successfully
+
+  /searchStudent:
+    post:
+      summary: Search Student
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                student_name:
+                   type: string
+
+      responses:
+        200:
+          description: Student Added Successfully
+
+  /loginStudent:
+    post:
+      summary: Login Student
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                student_email:
+                  type: string
+                  
+                password:
+                  type: string
+
+      responses:
+        200:
+          description: Student Added Successfully
+
+  /registerStudent:
+    post:
+      summary: Register Student
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                student_name:
+                  type: string
+
+                student_age:
+                  type: number
+
+                student_email:
+                  type: string
+
+                password:
+                  type: string
+
+      responses:
+        200:
+          description: Student Added Successfully
+
+  /addCourse:
+    post:
+      summary: Add course
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                student_id:
+                  type: number
+
+                course_name:
+                  type: string
+
+                course_duration:
+                  type: number
+
+                course_fees:
+                  type: number
+
+                trainer_name:
+                  type: string
+
+                course_start_date:
+                   type: string
+                   format: date   
+
+      responses:
+        200:
+          description: Student Added Successfully
+
+  /viewCourse:
+    post:
+      summary: View Course
+
+      requestBody:
+        required: true
+
+        content:
+          application/json:
+            schema:
+              type: object
+
+              properties:
+
+                course_id:
+                  type: number
+
+      responses:
+        200:
+          description: Student Added Successfully
+
+
